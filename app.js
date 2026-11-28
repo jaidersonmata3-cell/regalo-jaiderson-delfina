@@ -6,7 +6,7 @@ $('#open').addEventListener('click',()=>{
  song.play().catch(()=>{const t=$('#toast');t.textContent='Toca ▶ en el reproductor para escuchar nuestra canción.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),6000)});
 });
 // Si Delfina sale de la página o la manda al fondo, pausamos. Al volver se intenta reanudar.
-document.addEventListener('visibilitychange',()=>{if(document.hidden){song.pause()}else if(!$('#story').classList.contains('hidden')){song.play().catch(()=>{})}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){song.pause()}else if(!$('#story').classList.contains('hidden')&&!$('#video-dialog').open){song.play().catch(()=>{})}});
 window.addEventListener('pagehide',()=>song.pause());
 // Personalización: sustituye las imágenes de muestra y los textos en config.js (si lo agregas) o edita este arreglo.
 const fotos=[
@@ -30,4 +30,4 @@ $('#open-letter').addEventListener('click',()=>{
 });
 $('#yes').addEventListener('click',()=>{const t=$('#toast');t.textContent='¡Claro que sí, vida mía! Te amo. — Jaiderson ♥';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),5000)});
 
-const videoDialog=$('#video-dialog');const youtubeFrame=$('#youtube-frame');$('#play-video').addEventListener('click',()=>{youtubeFrame.src='https://www.youtube-nocookie.com/embed/QDaYDSB5iPA?autoplay=1&rel=0';videoDialog.showModal()});function closeVideo(){videoDialog.close();youtubeFrame.src=''}$('#close-video').addEventListener('click',closeVideo);videoDialog.addEventListener('click',e=>{if(e.target===videoDialog)closeVideo()});videoDialog.addEventListener('close',()=>{youtubeFrame.src=''});
+const videoDialog=$('#video-dialog');const youtubeFrame=$('#youtube-frame');$('#play-video').addEventListener('click',()=>{song.pause();youtubeFrame.src='https://www.youtube-nocookie.com/embed/QDaYDSB5iPA?autoplay=1&rel=0';videoDialog.showModal()});function closeVideo(){videoDialog.close();youtubeFrame.src=''}$('#close-video').addEventListener('click',closeVideo);videoDialog.addEventListener('click',e=>{if(e.target===videoDialog)closeVideo()});videoDialog.addEventListener('close',()=>{youtubeFrame.src='';if(!document.hidden){song.play().catch(()=>{const t=$('#toast');t.textContent='Toca ▶ en el reproductor para reanudar nuestra canción.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),6000)})}});
